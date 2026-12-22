@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GraspAlign uses hand contact to recover the size, depth and motion of a rigid object from a single RGB video. Explore the geometry, comparisons and simulation results.">
+<meta name="author" content="Shaocong Dong">
+<meta name="author" content="Lihe Ding">
+<meta name="author" content="Xiangjun Gao">
+<meta name="author" content="He Wang">
+<meta name="author" content="Li Yi">
+<meta name="author" content="Dan Xu">
+<meta name="theme-color" content="#f8f8f4">
+<title>GraspAlign · VLM-Guided Monocular Hand–Object Reconstruction via Hand-Anchored Geometry</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/orbit/20.webp" as="image">
+<link rel="stylesheet" href="assets/font.css">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body id="top">
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2.6 8 3.7L20 11Q21.7 12 20 13L8 20.3Q6 21.4 6 19.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap">
+ <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="35" height="35">GraspAlign</a>
+ <nav aria-label="Page sections"><a href="#film">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#simulation">Simulation</a></nav>
+ <a class="paperlink" href="assets/GraspAlign.pdf" target="_blank" rel="noopener">Paper <svg><use href="#up"/></svg></a>
+</header>
+<main id="main">
+ <div class="hero wrap">
+  <div class="title">
+   <h1>Grasp<span>Align</span></h1>
+   <p class="subtitle">VLM-Guided Monocular<br> Hand–Object Reconstruction<br> via Hand-Anchored Geometry</p>
+   <div class="byline" aria-label="Authors and affiliations">
+    <div class="authors"><div><span>Shaocong Dong<sup>1</sup></span> <span>Lihe Ding<sup>2</sup></span> <span>Xiangjun Gao<sup>3</sup></span></div> <div><span>He Wang<sup>4</sup></span> <span>Li Yi<sup>5</sup></span> <span>Dan Xu<sup>1</sup></span></div></div>
+    <div class="institutions"><span><sup>1</sup>The Hong Kong University of Science and Technology (HK)</span> <span><sup>2</sup>The Chinese University of Hong Kong (HK)</span> <span><sup>3</sup>The Hong Kong University of Science and Technology (CN)</span> <span><sup>4</sup>Galbot (CN)</span> <span><sup>5</sup>Tsinghua University (CN)</span></div>
+   </div>
+   <p class="lead">We recover the motion of a hand and a rigid object from one RGB video, using contact to estimate the object’s size and depth.</p>
+   <div class="actions">
+    <a href="#film" id="watch" class="btn primary"><svg><use href="#play"/></svg>Watch video <small>1:10</small></a>
+    <a href="assets/GraspAlign.pdf" class="btn" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Read paper</a>
+   </div>
+  </div>
+  <figure class="orbit">
+   <div class="stage" id="turn" role="slider" aria-label="Rotate the reconstructed drill and hand" aria-valuemin="0" aria-valuemax="80" aria-valuenow="40" tabindex="0">
+    <svg class="orbitlines" viewBox="0 0 640 512" aria-hidden="true">
+     <g transform="rotate(-17 320 261)">
+      <ellipse cx="320" cy="261" rx="317" ry="126"/>
+      <ellipse cx="320" cy="261" rx="302" ry="111" stroke-dasharray="2 6"/>
+      <circle cx="3" cy="261" r="4.5"/><circle cx="637" cy="261" r="4.5"/>
+     </g>
+     <g transform="rotate(52 320 260)" opacity=".54"><ellipse cx="320" cy="260" rx="262" ry="161" stroke-dasharray="3 6"/></g>
+    </svg>
+    <img id="object" alt="The reconstructed right hand holding a cordless drill from HO3D, frame 755 of MDF14" draggable="false" width="960" height="768" src="assets/orbit/20.webp" fetchpriority="high">
+   </div>
+   <figcaption><svg><use href="#drag"/></svg> Drag to rotate <span></span><button type="button" id="reset" title="Reset angle to 40 degrees" aria-label="Reset viewing angle to 40 degrees">40°</button></figcaption>
+  </figure>
+ </div>
+
+ <section id="film" class="dark">
+  <div class="wrap filmgrid">
+   <div class="player"><video id="movie" aria-label="GraspAlign research video, with English text on screen and no audio" controls playsinline preload="metadata" poster="assets/poster.jpg" width="1920" height="1080" src="assets/GraspAlign.mp4">
+   <track kind="chapters" srclang="en" src="assets/chapters.vtt" label="Chapters"> <a href="assets/GraspAlign.mp4">Download the film</a></video></div>
+   <div class="guide">
+    <div class="eyebrow">Project video</div>
+    <h2>From pixels to&nbsp;a&nbsp;grasp</h2>
+    <div class="chapters" aria-label="Video chapters">
+      <button data-time="0" class="active"><time>0:00</time> Reconstructing motion</button>
+      <button data-time="7"><time>0:07</time> Scale and depth</button>
+      <button data-time="16"><time>0:16</time> Vision-language guidance</button>
+      <button data-time="23"><time>0:23</time> A second viewpoint</button>
+      <button data-time="40"><time>0:40</time> Benchmark results</button>
+      <button data-time="48"><time>0:48</time> Simulation and failure cases</button>
+    </div>
+    <a class="textlink" href="assets/GraspAlign.mp4" download><svg><use href="#download"/></svg> Download video <small>MP4 · 1080p</small></a>
+   </div>
+  </div>
+ </section>
+
+ <section id="method" class="wrap block">
+  <div class="eyebrow">Hand-anchored geometry</div>
+  <h2>One outline, many possible depths</h2>
+  <p class="body">Move the can away from the camera and make it proportionally larger. Its outline stays fixed in the image, but the fingers lose contact. Try the slider to see why the hand provides a useful reference.</p>
+  <div class="demo">
+    <figure><figcaption>Camera view</figcaption><img loading="lazy" src="assets/projection.webp" alt="The projected outline of the can is marked in mint on the input image." width="640" height="480"></figure>
+    <figure class="side">
+     <figcaption>Side view <span id="scaleText">1.00×</span></figcaption>
+     <img id="depth" alt="A 3D illustration of the can and the hand seen from the side." width="980" height="506" loading="lazy" src="assets/depth/20.webp">
+    </figure>
+    <div class="scales">
+     <div class="scalehead"><label for="scale">Object size and distance</label><button type="button" id="anchor">Reset to grasp</button></div>
+     <input dir="rtl" id="scale" type="range" min="80" max="125" value="100" step="1" aria-label="Scale object size and distance about the camera center">
+     <div><button data-scale="125">1.25× <span>farther</span></button><button data-scale="100">1.00× <span>grasp</span></button><button data-scale="80">0.80× <span>nearer</span></button></div>
+    </div>
+  </div>
+  <p class="note">Geometric illustration using frame 360 of HO3D sequence GPMF14. The hand stays fixed. The outline shows the projected object before accounting for occlusion.</p>
+  <div class="steps">
+   <article><span>01</span><h3>Choose a trajectory</h3><p>A vision-language model inspects renderings and calls geometric tools. The solver selects a sequence of object poses from several estimators, favoring consistent motion relative to the hand during a grasp.</p></article>
+   <article><span>02</span><h3>Fit the grasp</h3><p>The solver refines the poses across frames. It uses the image to constrain the object’s appearance and contact with the estimated hand to resolve scale and depth.</p></article>
+   <article><span>03</span><h3>Check the contact</h3><p>When the grasp looks implausible, the model identifies which finger pads appear to touch the object. The system tests a local correction and keeps it only if it passes geometric checks.</p></article>
+  </div>
+ </section>
+ <section id="results" class="tint">
+  <div class="wrap block">
+   <div class="eyebrow">Reconstruction results</div>
+   <h2>Look beyond the camera view</h2>
+   <p class="body">Compare the image overlays with the side views. Which poses still look plausible when you can see the gap between the fingers and the object?</p>
+   <div class="switches">
+    <div class="tabs" id="objects" role="group" aria-label="Select a scene"><button aria-pressed="true" data-key="can">Can</button><button data-key="drill" aria-pressed="false">Drill</button><button data-key="box" aria-pressed="false">Box</button><button data-key="bottle" aria-pressed="false">Bottle</button></div>
+    <div class="tabs" id="views" role="group" aria-label="Reconstruction view"><button data-key="over" aria-pressed="false">Camera</button><button data-key="side" aria-pressed="true">Side view</button></div>
+   </div>
+   <div class="views">
+    <figure><img loading="lazy" id="input" width="640" height="480" src="assets/compare/can-input.webp" alt="Input frame"><figcaption>Input video</figcaption></figure>
+    <figure><img loading="lazy" id="agile" width="640" height="480" src="assets/compare/can-agile_side.webp" alt="AGILE reconstruction"><figcaption>AGILE</figcaption></figure>
+    <figure><img loading="lazy" id="ours" width="640" height="480" src="assets/compare/can-ours_side.webp" alt="GraspAlign reconstruction"><figcaption>GraspAlign</figcaption></figure>
+   </div>
+   <div class="legend note"><span id="scene" aria-live="polite">HO3D · GPMF14 · Frame 360</span><span><i></i>Contact &nbsp;&nbsp; <i></i>More than 2 mm inside the object</span></div>
+   <p class="note" id="selection">These frames illustrate sequences where GraspAlign has lower error. Both methods use the same estimated camera intrinsics. On HO3D we show the released AGILE results and the middle of three GraspAlign runs ranked by sequence error.</p>
+   <div class="numbers">
+    <div><div class="eyebrow">HO3D · HOLD-9</div><strong>9.63 <em>→</em> <span>3.33</span> <small>cm²</small></strong>
+    <h3>Mean hand-relative object error</h3><p>GraspAlign gives lower error on 7 of 9 sequences. AGILE is more accurate on two, including the scissors.</p></div>
+    <div><div class="eyebrow">DexYCB · 19 sequences</div><strong>8 <em>→</em> <span>0</span> <small>of 19</small></strong>
+    <h3>Sequences with error above 50 cm²</h3><p>GraspAlign gives lower error on 16 of 19 sequences. Its largest sequence error stays below 22 cm².</p></div>
+   </div>
+   <p class="note">AGILE → GraspAlign. We measure the squared Chamfer distance between reconstructed and ground-truth object surfaces relative to the wrist (CD<sub>h</sub>). Both methods use the same estimated camera intrinsics. We average three GraspAlign runs for each sequence and use one AGILE run, taking the released results on HO3D and running the released code on shared inputs for DexYCB. <a href="assets/GraspAlign.pdf#page=5" target="_blank" rel="noopener">Evaluation protocol ↗</a></p>
+  </div>
+ </section>
+ <section id="simulation" class="wrap block">
+  <div class="eyebrow">Simulation · MuJoCo</div>
+  <h2>Can a simulated hand keep its grip?</h2>
+  <p class="body">We trained a separate tracking policy for each clip using <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a>. Only gravity and contact move the object. Four of eight processed trajectories ran without a restart. Three others needed one, three and five restarts. The simulated hand repeatedly dropped the oversized cube.</p>
+  <div class="simbar"><div class="tabs" role="group" aria-label="Choose a simulation" id="clips">
+   <button data-key="mug1" aria-pressed="true">Mug</button><button data-key="bottle1" aria-pressed="false">Flask</button><button data-key="bottle2" aria-pressed="false">Bottle</button><button data-key="toycar2" aria-pressed="false">Car 2</button><button data-key="kettle1" aria-pressed="false">Kettle</button><button data-key="toycar1" aria-pressed="false">Car 1</button><button data-key="rubricube2" aria-pressed="false">Cube 2</button><button data-key="rubricube1" aria-pressed="false">Cube 1</button>
+  </div><span id="status" aria-live="polite">0 restarts</span></div>
+  <video playsinline id="sim" aria-label="Mug simulation and comparison, with a restart timeline" preload="metadata" controls poster="assets/sim/mug1.jpg" src="assets/sim/mug1.mp4" width="1920" height="588"></video>
+  <div class="labels"><span>Input video</span><span>Simulation overlay</span><span>Simulation + reference</span></div>
+  <p class="note">All eight clips come from HOLD and play at their original speed. A red mark indicates a restart when the object deviates from the processed reference by more than 6 cm or 60°. The reference comes from our reconstruction. These clips have no 3D ground truth.</p>
+  <div class="limits"><h3>Scope and limitations</h3><p>The solver requires no additional training and assumes one right hand and one rigid object. Errors in the estimated hand scale or depth carry over to the object. Contact provides little guidance after release, and thin surfaces can pass through the fingers. The simulation uses additional training for each clip.</p></div>
+ </section>
+</main>
+<footer class="dark">
+ <div class="wrap">
+ <div class="footbar"><a class="brand" href="#top">GraspAlign</a><a href="assets/GraspAlign.pdf" target="_blank" rel="noopener">Paper + supplement ↗</a><a href="#top">Back to top ↑</a></div>
+ <p>Selected frames, overlays and rendered views use <a href="https://github.com/shreyashampali/ho3d">HO3D</a> and <a href="https://hold.is.tue.mpg.de/">HOLD</a>. We report additional benchmarks on <a href="https://dex-ycb.github.io/">DexYCB</a>. Comparisons use AGILE (Shi et al., 2026). Simulation policies follow <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a> (Liao et al., 2026). <a href="assets/OFL.txt">Inter font license</a>.</p>
+ </div>
+</footer>
+</body>
+</html>
