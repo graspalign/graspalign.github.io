@@ -13,14 +13,25 @@
 <meta name="theme-color" content="#f8f8f4">
 <title>GraspAlign · VLM-Guided Monocular Hand–Object Reconstruction via Hand-Anchored Geometry</title>
 <link rel="icon" href="assets/mark.svg">
-<link rel="preload" href="assets/orbit/20.webp" as="image">
+<link rel="preload" href="assets/demo/bottle2.webp" as="image" fetchpriority="high">
+<link rel="canonical" href="https://graspalign.github.io/">
+<meta property="og:title" content="GraspAlign · Hand–Object Reconstruction from One Video">
+<meta property="og:description" content="See a real video and its 3D reconstruction in sync. Hand contact helps recover the size and depth of a moving object.">
+<meta property="og:image" content="https://graspalign.github.io/assets/poster.jpg">
+<meta property="og:url" content="https://graspalign.github.io/">
 <link rel="stylesheet" href="assets/font.css">
 <link rel="stylesheet" href="style.css">
 <script src="main.js" defer></script>
+<script src="demo.js" defer></script>
 </head>
 <body id="top">
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2.6 8 3.7L20 11Q21.7 12 20 13L8 20.3Q6 21.4 6 19.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+<symbol id="mesh" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5M12 12v10"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="exitfull" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
 <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -29,43 +40,60 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="wrap">
  <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="35" height="35">GraspAlign</a>
- <nav aria-label="Page sections"><a href="#film">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#simulation">Simulation</a></nav>
+ <nav aria-label="Page sections"><a href="#demo">Demos</a><a href="#film">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#simulation">Simulation</a></nav>
  <a class="paperlink" href="assets/GraspAlign.pdf" target="_blank" rel="noopener">Paper <svg><use href="#up"/></svg></a>
 </header>
 <main id="main">
- <div class="hero wrap">
+ <div class="hero">
+  <img class="cloud left" src="assets/demo/left.webp" alt="" width="780" height="555">
+  <img class="cloud right" src="assets/demo/right.webp" alt="" width="780" height="555">
   <div class="title">
    <h1>Grasp<span>Align</span></h1>
-   <p class="subtitle">VLM-Guided Monocular<br> Hand–Object Reconstruction<br> via Hand-Anchored Geometry</p>
+   <p class="subtitle">VLM-Guided Monocular Hand–Object Reconstruction <br>via Hand-Anchored Geometry</p>
    <div class="byline" aria-label="Authors and affiliations">
     <div class="authors"><div><span>Shaocong Dong<sup>1</sup></span> <span>Lihe Ding<sup>2</sup></span> <span>Xiangjun Gao<sup>1</sup></span></div> <div><span>He Wang<sup>3</sup></span> <span>Li Yi<sup>4</sup></span> <span>Dan Xu<sup>1</sup></span></div></div>
     <div class="institutions"><span><sup>1</sup>HKUST</span> <span><sup>2</sup>CUHK</span> <span><sup>3</sup>Galbot</span> <span><sup>4</sup>THU</span></div>
    </div>
-   <p class="lead">We recover the motion of a hand and a rigid object from one RGB video, using contact to estimate the object’s size and depth.</p>
    <div class="actions">
     <a href="#film" id="watch" class="btn primary"><svg><use href="#play"/></svg>Watch video <small>1:10</small></a>
     <a href="assets/GraspAlign.pdf" class="btn" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Read paper</a>
    </div>
   </div>
-  <figure class="orbit">
-   <div class="stage" id="turn" role="slider" aria-label="Rotate the reconstructed drill and hand" aria-valuemin="0" aria-valuemax="80" aria-valuenow="40" tabindex="0">
-    <svg class="orbitlines" viewBox="0 0 640 512" aria-hidden="true">
-     <g transform="rotate(-17 320 261)">
-      <ellipse cx="320" cy="261" rx="317" ry="126"/>
-      <ellipse cx="320" cy="261" rx="302" ry="111" stroke-dasharray="2 6"/>
-      <circle cx="3" cy="261" r="4.5"/><circle cx="637" cy="261" r="4.5"/>
-     </g>
-     <g transform="rotate(52 320 260)" opacity=".54"><ellipse cx="320" cy="260" rx="262" ry="161" stroke-dasharray="3 6"/></g>
-    </svg>
-    <img id="object" alt="The reconstructed right hand holding a cordless drill from HO3D, frame 755 of MDF14" draggable="false" width="960" height="768" src="assets/orbit/20.webp" fetchpriority="high">
-   </div>
-   <figcaption><svg><use href="#drag"/></svg> Drag to rotate <span></span><button type="button" id="reset" title="Reset angle to 40 degrees" aria-label="Reset viewing angle to 40 degrees">40°</button></figcaption>
-  </figure>
+
  </div>
+
+ <section id="demo" aria-label="Hand and object reconstruction examples">
+  <div id="demo-player" role="group" aria-label="Synchronized video and 3D reconstruction">
+   <div class="pair">
+    <div class="demo-pane input-pane">
+     <video id="paired" muted playsinline disablepictureinpicture preload="metadata" width="1600" height="600" poster="assets/demo/bottle2.webp" src="assets/demo/bottle2.mp4" aria-label="A bottle, shown in the input video and reconstructed in 3D"></video>
+     <span class="view-name"><svg><use href="#lens"/></svg>Input video</span>
+    </div>
+    <div class="demo-pane output-pane">
+     <canvas id="geometry" width="800" height="600" role="img" aria-label="The same instant from a new viewpoint"></canvas>
+     <span class="view-name"><svg><use href="#mesh"/></svg>3D reconstruction</span>
+    </div>
+   </div>
+   <div class="demo-controls">
+    <button id="demo-toggle" type="button" aria-label="Play demo" title="Play demo"><svg><use href="#play"/></svg></button>
+    <div class="timing" aria-hidden="true"><span id="elapsed">0.0</span> / <span id="total">5.0</span> s</div>
+    <input type="range" id="seek" aria-label="Move through both views" min="0" max="5" step="0.001" value="0">
+    <button id="demo-rate" type="button" aria-label="Playback speed, 1×" title="Playback speed">1×</button>
+    <button id="demo-full" type="button" aria-label="Enter full screen" title="Enter full screen"><svg><use href="#full"/></svg></button>
+   </div>
+  </div>
+  <div class="demo-switch" role="group" aria-label="Choose a reconstruction">
+     <button type="button" data-demo="bottle2" aria-pressed="true"><img src="assets/demo/bottle2-thumb.webp" alt="" width="160" height="120"><span>Bottle</span></button>
+     <button type="button" data-demo="mug1" aria-pressed="false"><img src="assets/demo/mug1-thumb.webp" alt="" width="160" height="120"><span>Mug</span></button>
+     <button type="button" data-demo="kettle1" aria-pressed="false"><img src="assets/demo/kettle1-thumb.webp" alt="" width="160" height="120"><span>Kettle</span></button>
+     <button type="button" data-demo="toycar2" aria-pressed="false"><img src="assets/demo/toycar2-thumb.webp" alt="" width="160" height="120"><span>Toy car</span></button>
+  </div>
+  <p class="demo-note">GraspAlign uses hand contact to recover an object’s size, depth and motion from a single RGB video. <span>Each pair shows the same moment in a clip from HOLD. The virtual camera moves around the grasp.</span></p>
+ </section>
 
  <section id="film" class="dark">
   <div class="wrap filmgrid">
-   <div class="player"><video id="movie" aria-label="GraspAlign research video, with English text on screen and no audio" controls playsinline preload="metadata" poster="assets/poster.jpg" width="1920" height="1080" src="assets/GraspAlign.mp4">
+   <div class="player"><video id="movie" aria-label="GraspAlign research video, with English text on screen and no audio" controls playsinline preload="none" poster="assets/poster.jpg" width="1920" height="1080" src="assets/GraspAlign.mp4">
    <track kind="chapters" srclang="en" src="assets/chapters.vtt" label="Chapters"> <a href="assets/GraspAlign.mp4">Download the film</a></video></div>
    <div class="guide">
     <div class="eyebrow">Project video</div>
@@ -110,7 +138,26 @@
   <div class="wrap block">
    <div class="eyebrow">Reconstruction results</div>
    <h2>Look beyond the camera view</h2>
-   <p class="body">Compare the image overlays with the side views. Which poses still look plausible when you can see the gap between the fingers and the object?</p>
+   <p class="body">Rotate the reconstruction of this frame to see how the fingers wrap around the drill handle.</p>
+   <div class="inspect">
+    <figure class="drill-frame"><img src="assets/compare/drill-input.webp" alt="A right hand holding a power drill in the original video" width="640" height="480" loading="lazy"><figcaption>Input frame <span>HO3D · MDF14 · Frame 755</span></figcaption></figure>
+  <figure class="orbit">
+   <div class="stage" id="turn" role="slider" aria-label="Rotate the reconstructed drill and hand" aria-valuemin="0" aria-valuemax="80" aria-valuenow="40" tabindex="0">
+    <svg class="orbitlines" viewBox="0 0 640 512" aria-hidden="true">
+     <g transform="rotate(-17 320 261)">
+      <ellipse cx="320" cy="261" rx="317" ry="126"/>
+      <ellipse cx="320" cy="261" rx="302" ry="111" stroke-dasharray="2 6"/>
+      <circle cx="3" cy="261" r="4.5"/><circle cx="637" cy="261" r="4.5"/>
+     </g>
+     <g transform="rotate(52 320 260)" opacity=".54"><ellipse cx="320" cy="260" rx="262" ry="161" stroke-dasharray="3 6"/></g>
+    </svg>
+    <img id="object" alt="The reconstructed right hand holding a cordless drill from HO3D, frame 755 of MDF14" draggable="false" width="960" height="768" src="assets/orbit/20.webp" loading="lazy">
+   </div>
+   <figcaption><svg><use href="#drag"/></svg> Drag to rotate <span></span><button type="button" id="reset" title="Reset angle to 40 degrees" aria-label="Reset viewing angle to 40 degrees">40°</button></figcaption>
+  </figure>
+   </div>
+   <h3 class="compare-title">How do the grasps compare?</h3>
+   <p class="body">Switch between the camera overlays and the side views to compare GraspAlign and AGILE at the same instant.</p>
    <div class="switches">
     <div class="tabs" id="objects" role="group" aria-label="Select a scene"><button aria-pressed="true" data-key="can">Can</button><button data-key="drill" aria-pressed="false">Drill</button><button data-key="box" aria-pressed="false">Box</button><button data-key="bottle" aria-pressed="false">Bottle</button></div>
     <div class="tabs" id="views" role="group" aria-label="Reconstruction view"><button data-key="over" aria-pressed="false">Camera</button><button data-key="side" aria-pressed="true">Side view</button></div>
@@ -138,7 +185,7 @@
   <div class="simbar"><div class="tabs" role="group" aria-label="Choose a simulation" id="clips">
    <button data-key="mug1" aria-pressed="true">Mug</button><button data-key="bottle1" aria-pressed="false">Flask</button><button data-key="bottle2" aria-pressed="false">Bottle</button><button data-key="toycar2" aria-pressed="false">Car 2</button><button data-key="kettle1" aria-pressed="false">Kettle</button><button data-key="toycar1" aria-pressed="false">Car 1</button><button data-key="rubricube2" aria-pressed="false">Cube 2</button><button data-key="rubricube1" aria-pressed="false">Cube 1</button>
   </div><span id="status" aria-live="polite">0 restarts</span></div>
-  <video playsinline id="sim" aria-label="Mug simulation and comparison, with a restart timeline" preload="metadata" controls poster="assets/sim/mug1.jpg" src="assets/sim/mug1.mp4" width="1920" height="588"></video>
+  <video playsinline id="sim" aria-label="Mug simulation and comparison, with a restart timeline" preload="none" controls poster="assets/sim/mug1.jpg" src="assets/sim/mug1.mp4" width="1920" height="588"></video>
   <div class="labels"><span>Input video</span><span>Simulation overlay</span><span>Simulation + reference</span></div>
   <p class="note">All eight clips come from HOLD and play at their original speed. A red mark indicates a restart when the object deviates from the processed reference by more than 6 cm or 60°. The reference comes from our reconstruction. These clips have no 3D ground truth.</p>
   <div class="limits"><h3>Scope and limitations</h3><p>The solver requires no additional training and assumes one right hand and one rigid object. Errors in the estimated hand scale or depth carry over to the object. Contact provides little guidance after release, and thin surfaces can pass through the fingers. The simulation uses additional training for each clip.</p></div>
